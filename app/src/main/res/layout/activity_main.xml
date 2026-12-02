@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="96dp">
+
+            <!-- Top Header & Navigation -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="12dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/tvWelcomeGreeting"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="casual"
+                    android:text="Welcome, Fashionista! ✨"
+                    android:textColor="@color/pinkd"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnHistory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_option"
+                    android:minHeight="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="History 👗"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ink"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnLogout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/btn_reset"
+                    android:minHeight="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="Logout 🚪"
+                    android:textAllCaps="false"
+                    android:textColor="@color/err"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <com.example.buttoncloset.SwirlView
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:letterSpacing="0.06"
+                android:text="YOU ARE INVITED TO THE"
+                android:textColor="#7a6a2a"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <com.example.buttoncloset.TitleView
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_sub"
+                android:gravity="center"
+                android:paddingStart="20dp"
+                android:paddingTop="9dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="9dp"
+                android:text="a dress-up party &amp; outfit planner"
+                android:textColor="@color/ink"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- ===== Today's model ===== -->
+            <com.example.buttoncloset.TagLayout
+                android:id="@+id/stage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                app:tagColor="@color/tag_pink">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="casual"
+                        android:text="Today’s model"
+                        android:textColor="@color/pinkd"
+                        android:textSize="28sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="Tap her to make her twirl."
+                        android:textSize="15sp" />
+
+                    <com.example.buttoncloset.ArenaView
+                        android:id="@+id/arena"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="420dp">
+
+                        <com.example.buttoncloset.GirlView
+                            android:id="@+id/girl"
+                            android:layout_width="230dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:layout_marginBottom="6dp"
+                            android:contentDescription="The dress-up girl. Tap to make her twirl." />
+
+                        <TextView
+                            android:id="@+id/say"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:layout_margin="12dp"
+                            android:background="@drawable/bg_bubble"
+                            android:maxWidth="170dp"
+                            android:paddingStart="14dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="8dp"
+                            android:textColor="@color/ink"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </com.example.buttoncloset.ArenaView>
+
+                    <TextView
+                        android:id="@+id/plate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="casual"
+                        android:gravity="center"
+                        android:textColor="@color/pinkd"
+                        android:textSize="20sp" />
+
+                    <com.example.buttoncloset.FlowLayout
+                        android:id="@+id/chips"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+            </com.example.buttoncloset.TagLayout>
+
+            <!-- ===== The closet desk (form) ===== -->
+            <com.example.buttoncloset.TagLayout
+                android:id="@+id/formTag"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                app:tagColor="@color/tag_blue">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvFormTitle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="casual"
+                            android:text="Design Your Outfit"
+                            android:textColor="@color/pinkd"
+                            android:textSize="26sp" />
+
+                        <Button
+                            android:id="@+id/btnClearForm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_option"
+                            android:minHeight="0dp"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="+ New ✨"
+                            android:textAllCaps="false"
+                            android:textColor="@color/ink"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:text="Fill in the details below to plan your outfit for any occasion."
+                        android:textSize="15sp" />
+
+                    <!-- Outfit Name -->
+                    <TextView style="@style/FormLabel" android:text="Outfit Name" />
+                    <EditText
+                        android:id="@+id/etName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_field"
+                        android:hint="e.g. della dellu"
+                        android:inputType="textPersonName|textCapWords"
+                        android:maxLength="30"
+                        android:paddingStart="16dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="11dp"
+                        android:textColor="@color/ink"
+                        android:textColorHint="#a898b0"
+                        android:textSize="16sp" />
+
+                    <TextView android:id="@+id/hintName" style="@style/FormHint" />
+
+                    <!-- Outfit theme / Occasion Spinner -->
+                    <TextView style="@style/FormLabel" android:text="Outfit Theme &amp; Occasion" />
+                    <Spinner
+                        android:id="@+id/spTheme"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_spinner"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="40dp"
+                        android:spinnerMode="dropdown" />
+
+                    <TextView android:id="@+id/hintTheme" style="@style/FormHint" />
+
+                    <!-- Hairstyle RadioGroup -->
+                    <TextView style="@style/FormLabel" android:text="Hairstyle (Radio Buttons)" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="18dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rbHairBuns"
+                                style="@style/OptionRadioButton"
+                                android:checked="true"
+                                android:text="Twin buns" />
+                            <RadioButton
+                                android:id="@+id/rbHairPigtails"
+                                style="@style/OptionRadioButton"
+                                android:text="Pigtails" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rbHairBow"
+                                style="@style/OptionRadioButton"
+                                android:text="Big bow" />
+                            <RadioButton
+                                android:id="@+id/rbHairWavy"
+                                style="@style/OptionRadioButton"
+                                android:text="Long &amp; wavy" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rbHairEmo"
+                                style="@style/OptionRadioButton"
+                                android:text="Emo swoop" />
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Hair Color RadioGroup -->
+                    <TextView style="@style/FormLabel" android:text="Hair Color (Radio Buttons)" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="18dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rbColorBrown"
+                                style="@style/OptionRadioButton"
+                                android:checked="true"
+                                android:text="Chestnut" />
+                            <RadioButton
+                                android:id="@+id/rbColorBlack"
+                                style="@style/OptionRadioButton"
+                                android:text="Midnight" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rbColorBlonde"
+                                style="@style/OptionRadioButton"
+                                android:text="Honey" />
+                            <RadioButton
+                                android:id="@+id/rbColorPink"
+                                style="@style/OptionRadioButton"
+                                android:text="Bubblegum" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rbColorLilac"
+                                style="@style/OptionRadioButton"
+                                android:text="Lilac" />
+                            <RadioButton
+                                android:id="@+id/rbColorMint"
+                                style="@style/OptionRadioButton"
+                                android:text="Mint" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Shoes RadioGroup -->
+                    <TextView style="@style/FormLabel" android:text="Shoes (Radio Buttons)" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="18dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rbShoeAuto"
+                                style="@style/OptionRadioButton"
+                                android:checked="true"
+                                android:text="Match outfit" />
+                            <RadioButton
+                                android:id="@+id/rbShoeSneaker"
+                                style="@style/OptionRadioButton"
+                                android:text="Chunky sneakers" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rbShoeMj"
+                                style="@style/OptionRadioButton"
+                                android:text="Mary Janes" />
+                            <RadioButton
+                                android:id="@+id/rbShoeBoots"
+                                style="@style/OptionRadioButton"
+                                android:text="Combat boots" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <RadioButton
+                                android:id="@+id/rbShoePlat"
+                                style="@style/OptionRadioButton"
+                                android:text="Platforms" />
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Accessories CheckBoxes -->
+                    <TextView style="@style/FormLabel" android:text="Accessories (Checkboxes)" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="18dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <CheckBox
+                                android:id="@+id/cbCrown"
+                                style="@style/OptionCheckBox"
+                                android:text="Star crown" />
+                            <CheckBox
+                                android:id="@+id/cbHeart"
+                                style="@style/OptionCheckBox"
+                                android:text="Heart shades" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <CheckBox
+                                android:id="@+id/cbBag"
+                                style="@style/OptionCheckBox"
+                                android:text="Tote bag" />
+                            <CheckBox
+                                android:id="@+id/cbNecklace"
+                                style="@style/OptionCheckBox"
+                                android:text="Button necklace" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <CheckBox
+                                android:id="@+id/cbCatEars"
+                                style="@style/OptionCheckBox"
+                                android:text="Cat ears" />
+                            <CheckBox
+                                android:id="@+id/cbChoker"
+                                style="@style/OptionCheckBox"
+                                android:text="Choker" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <CheckBox
+                                android:id="@+id/cbPack"
+                                style="@style/OptionCheckBox"
+                                android:text="Backpack" />
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Sparkle level -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/FormLabel"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_marginBottom="0dp"
+                            android:text="Sparkle level" />
+
+                        <TextView
+                            android:id="@+id/seekOut"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/pinkd"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/seek"
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:max="100"
+                        android:maxHeight="12dp"
+                        android:minHeight="12dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:progress="40"
+                        android:progressDrawable="@drawable/seek_progress"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/seek_thumb" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="18dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="0 plain"
+                            android:textColor="@color/hint"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="100 disco ball"
+                            android:textColor="@color/hint"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbLoadingMain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginBottom="12dp"
+                        android:visibility="gone" />
+
+                    <!-- Buttons -->
+                    <Button
+                        android:id="@+id/btnGo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/btn_go"
+                        android:fontFamily="casual"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="16dp"
+                        android:shadowColor="#b53a70"
+                        android:shadowDx="0"
+                        android:shadowDy="3"
+                        android:shadowRadius="1"
+                        android:stateListAnimator="@null"
+                        android:text="Save Outfit to Closet ✨"
+                        android:textAllCaps="false"
+                        android:textColor="#ffffff"
+                        android:textSize="22sp" />
+
+                    <Button
+                        android:id="@+id/btnShare"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_option"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:stateListAnimator="@null"
+                        android:text="Share Outfit 📲"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ink"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnReset"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/btn_reset"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:stateListAnimator="@null"
+                        android:text="Back to plain &amp; sleepy 😴"
+                        android:textAllCaps="false"
+                        android:textColor="@color/ink"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.example.buttoncloset.TagLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:gravity="center"
+                android:text="made with buttons, thread &amp; glitter"
+                android:textColor="@color/ink"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Sparkle bursts are drawn on top of everything -->
+    <com.example.buttoncloset.SparkleView
+        android:id="@+id/sparkles"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>

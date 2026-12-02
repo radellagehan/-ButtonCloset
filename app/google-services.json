@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "321978013920",
+    "project_id": "buttoncloset-fee5f",
+    "storage_bucket": "buttoncloset-fee5f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:321978013920:android:f2b4a753bf8d9e4f439885",
+        "android_client_info": {
+          "package_name": "com.example.buttoncloset"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARVMTGzLylMBcX5BQ0qrrbIpqb-IW1KO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

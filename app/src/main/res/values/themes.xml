@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.ButtonCloset" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:textColor">@color/ink</item>
+    </style>
+</resources>

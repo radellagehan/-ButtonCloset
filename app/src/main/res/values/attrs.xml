@@ -1,0 +1,5 @@
+<resources>
+    <declare-styleable name="TagLayout">
+        <attr name="tagColor" format="color" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <color name="pink">#f7a8c8</color>
+    <color name="pinkd">#d9578f</color>
+    <color name="linen">#f6edda</color>
+    <color name="ink">#4a2f55</color>
+    <color name="stitch">#c9a27e</color>
+    <color name="field">#fffaf0</color>
+    <color name="hint">#7a6490</color>
+    <color name="err">#c0246a</color>
+    <color name="tag_pink">#f6a2c4</color>
+    <color name="tag_blue">#85bff0</color>
+</resources>
